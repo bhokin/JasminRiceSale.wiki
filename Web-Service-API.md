@@ -13,6 +13,8 @@ Content-type: application/json
 |Status code|Description| 
 |:----------|-----------| 
 |200 (OK) | The request succeeded.|  
+|201 (Created) | The request succeeded, and a new resource was created as a result.|  
+|202 (Accepted) | The request has been received but not yet acted upon.|  
 |400 (Bad Request) | The server cannot or will not process the request due to something that is perceived to be a client error.| 
 |401 (Unauthorized) | The client must authenticate itself to get the requested response.|
 |403 (Forbidden) | The client does not have access rights to the content.|
