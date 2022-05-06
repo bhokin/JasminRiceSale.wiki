@@ -5,7 +5,7 @@ The service provided the authentication that allow users to buy jasmine rice.
 # Common Components
 ### Common request headers  
 ```
-Authentication: Bearer access token
+Authentication: bearer access token
 Content-type: application/json
 ```
 
@@ -19,10 +19,15 @@ Content-type: application/json
 |404 (Not Found) | The server can not find the requested resource.|
 |500 (Internal Server Error) | The server has encountered a situation it does not know how to handle.|
 
-# jasmine rice sale
+# Jasmine rice sale API
 
 ### Get all jasmine rice sale  
 - **Request:** `GET /api/all-jasmine-rice-sale/`   
+- **Header:** 
+```
+Content-type: application/json
+``` 
+- **Response:** status code `200` with a list of rice sales JSON object.  
 - **Response body:**  
 ```json
 [    
@@ -45,8 +50,16 @@ Content-type: application/json
 ```
 
 ### Get jasmine rice sale by id  
-- **Parameter:** (int) id
 - **Request:** `GET /api/jasmine-rice-sale/{id}/`  
+- **Parameter:** 
+```
+(int) id: identifier number of rice sale. 
+``` 
+- **Header:** 
+```
+Content-type: application/json
+``` 
+- **Response:** status code `200` with a rice sale JSON object of input id.  
 - **Response body:**  
 ```json
 {
@@ -59,22 +72,20 @@ Content-type: application/json
 ```
 
 ### Buy jasmine rice sale
-This API required authentication.
-- **Parameter:** (int) id  
+This API required authentication.  
+- **Request:** `POST /api/buy-jasmine-rice/` 
+- **Parameter:** 
+```
+(int) weight_kg: weight of rice in kilogram. 
+```
 - **Header:** 
 ```
 Authentication: Bearer 
 Content-type: application/json
-```
-- **Request:** `GET /api/buy-jasmine-rice/`  
+``` 
+- **Response:** status code `200` with an empty JSON object.  
 - **Response body:**  
 ```json
-{
-    "id": 10, 
-    "weight_kg": 20, 
-    "cost": 620, 
-    "time": "072842", 
-    "customer_id": 47 
-}
+{}
 ```
 
